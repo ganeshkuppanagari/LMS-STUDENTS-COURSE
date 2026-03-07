@@ -1,12 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Star, Clock, Users } from 'lucide-react'
+import { BookOpen, Star, Clock, Users, CheckCircle2, Loader2 } from 'lucide-react'
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
-/**
- * Generate a deterministic pastel gradient per course id so every card
- * has a unique accent even without a thumbnail.
- */
 const gradients = [
     'from-violet-600/30 to-indigo-600/10',
     'from-sky-600/30 to-cyan-600/10',
@@ -24,8 +21,22 @@ function seedGradient(id = '') {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-export default function CourseCard({ course }) {
+export default function CourseCard({ course, user }) {
     const gradient = seedGradient(course.id)
+    const storageKey = `enrolled_${user?.username || 'guest'}_${course.id}`
+    const [enrolled, setEnrolled] = useState(() => !!localStorage.getItem(storageKey))
+    const [enrolling, setEnrolling] = useState(false)
+
+    const handleEnroll = async (e) => {
+        e.preventDefault() // Don't navigate on click
+        if (enrolled || enrolling) return
+        setEnrolling(true)
+        // Simulate API call
+        await new Promise(r => setTimeout(r, 900))
+        localStorage.setItem(storageKey, '1')
+        setEnrolled(true)
+        setEnrolling(false)
+    }
 
     return (
         <Link
@@ -55,6 +66,15 @@ export default function CourseCard({ course }) {
                 <div className="absolute bottom-3 left-3">
                     <span className="tag text-xs">Course</span>
                 </div>
+
+                {/* Enrolled badge */}
+                {enrolled && (
+                    <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold text-emerald-300 border border-emerald-500/30"
+                        style={{ background: 'rgba(16,185,129,0.15)', backdropFilter: 'blur(6px)' }}>
+                        <CheckCircle2 size={11} className="fill-emerald-400 text-emerald-400" />
+                        Enrolled
+                    </div>
+                )}
             </div>
 
             {/* Content */}
@@ -97,6 +117,28 @@ export default function CourseCard({ course }) {
                         </span>
                     </div>
                 </div>
+
+                {/* Enroll button */}
+                <button
+                    id={`enroll-btn-${course.id}`}
+                    onClick={handleEnroll}
+                    disabled={enrolled || enrolling}
+                    className={`enroll-btn${enrolled ? ' enroll-btn--done' : enrolling ? ' enroll-btn--loading' : ''}`}
+                >
+                    {enrolling ? (
+                        <>
+                            <Loader2 size={14} className="animate-spin" />
+                            Enrolling…
+                        </>
+                    ) : enrolled ? (
+                        <>
+                            <CheckCircle2 size={14} />
+                            Enrolled ✓
+                        </>
+                    ) : (
+                        'Enroll Now'
+                    )}
+                </button>
             </div>
         </Link>
     )

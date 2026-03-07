@@ -51,7 +51,7 @@ const DEMO_COURSES = [
 ]
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export default function Courses() {
+export default function Courses({ user }) {
     const [courses, setCourses] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -109,7 +109,7 @@ export default function Courses() {
                             </span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                            Welcome back, <span className="text-brand-400">Student!</span>
+                            Welcome back, <span className="text-brand-400">{user?.username || 'Student'}!</span>
                         </h1>
                         <p className="text-gray-400 mt-2 max-w-xl">
                             Continue your learning journey. Pick up where you left off or explore new courses.
@@ -168,7 +168,7 @@ export default function Courses() {
                 {loading
                     ? Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)
                     : courses.map(course => (
-                        <CourseCard key={course.id} course={course} />
+                        <CourseCard key={course.id} course={course} user={user} />
                     ))
                 }
             </div>

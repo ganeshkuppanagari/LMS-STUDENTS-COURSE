@@ -1,11 +1,15 @@
 import { Link, useLocation } from 'react-router-dom'
-import { GraduationCap, Search, Bell, ChevronRight } from 'lucide-react'
+import { GraduationCap, Search, Bell, ChevronRight, LogOut } from 'lucide-react'
 import { useState } from 'react'
 
-export default function Navbar() {
+export default function Navbar({ user, onLogout }) {
     const [searchFocused, setSearchFocused] = useState(false)
     const location = useLocation()
     const isHome = location.pathname === '/'
+
+    const initials = user?.username
+        ? user.username.slice(0, 2).toUpperCase()
+        : 'S'
 
     return (
         <header className="sticky top-0 z-50 border-b border-white/10 bg-dark-200/80 backdrop-blur-xl">
@@ -50,10 +54,29 @@ export default function Navbar() {
                             <span className="absolute top-2 right-2 w-2 h-2 bg-brand-500 rounded-full" />
                         </button>
 
-                        {/* Avatar */}
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-bold shadow-md">
-                            S
-                        </div>
+                        {/* User info */}
+                        {user && (
+                            <div className="flex items-center gap-2">
+                                <div className="hidden sm:block text-right">
+                                    <p className="text-xs font-semibold text-white leading-none">{user.username}</p>
+                                    <p className="text-[10px] text-gray-500 mt-0.5 truncate max-w-[120px]">{user.email}</p>
+                                </div>
+                                {/* Avatar */}
+                                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-bold shadow-md">
+                                    {initials}
+                                </div>
+                                {/* Logout */}
+                                <button
+                                    id="navbar-logout-btn"
+                                    onClick={onLogout}
+                                    title="Sign out"
+                                    className="p-2 rounded-xl hover:bg-red-500/10 text-gray-400 hover:text-red-400 transition-colors"
+                                    aria-label="Sign out"
+                                >
+                                    <LogOut size={17} />
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
 
