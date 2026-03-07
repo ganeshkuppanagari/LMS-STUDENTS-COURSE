@@ -125,20 +125,6 @@ export default function Courses({ user }) {
                 </div>
             </div>
 
-            {/* ── Demo banner ──────────────────────────────────────────── */}
-            {isDemo && !loading && (
-                <div className="flex items-start gap-3 p-4 mb-8 rounded-2xl
-                        bg-amber-500/8 border border-amber-500/25 text-amber-300">
-                    <AlertCircle size={18} className="flex-shrink-0 mt-0.5" />
-                    <div>
-                        <p className="text-sm font-semibold">Demo Mode — Supabase not connected</p>
-                        <p className="text-xs text-amber-400/80 mt-0.5">
-                            Create a <code className="bg-black/30 px-1 rounded">.env</code> file with your Supabase URL &amp; key,
-                            then add real data to your <code className="bg-black/30 px-1 rounded">courses</code> table.
-                        </p>
-                    </div>
-                </div>
-            )}
 
             {/* ── Section header ───────────────────────────────────────── */}
             <div className="flex items-center justify-between mb-6">
